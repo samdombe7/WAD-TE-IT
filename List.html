@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CUSTOMERS REGISTERED</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    button:hover {
+      background-color: #c0392b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #0c9196;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>CUSTOMERS VISITED</h2>
+
+  <button onclick="clearCustomers()">Clear All Customers</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Password</th>
+      </tr>
+    </thead>
+    <tbody id="customerTable"></tbody>
+  </table>
+
+  <script>
+    function clearCustomers() {
+      localStorage.removeItem("customer");
+      alert("Customer data cleared!");
+      location.reload();
+    }
+
+    let customers = JSON.parse(localStorage.getItem("customer")) || [];
+    let tableBody = document.getElementById("customerTable");
+
+    customers.forEach(customer => {
+      tableBody.innerHTML += `
+        <tr>
+          <td>${customer.Name}</td>
+          <td>${customer.Email}</td>
+          <td>${customer.Contact}</td>
+          <td>${customer.Password}</td>
+        </tr>
+      `;
+    });
+  </script>
+
+</body>
+</html>
